@@ -16,6 +16,21 @@ import tempfile
 ROOT = Path(__file__).resolve().parent.parent
 TOOLS = json.loads((ROOT / "scripts/tools.json").read_text())
 CACHE = ROOT / ".video-sources"
+RUNTIME = ROOT / ".video-runtime"
+
+
+def studio_python():
+    """Inspect the optional local venv without executing code from the checkout."""
+    venv = RUNTIME / "py"
+    sites = list((venv / "lib").glob("python3.*/site-packages"))
+    if len(sites) != 1 or not (venv / "bin/python").is_file():
+        return None
+    version = sites[0].parent.name.removeprefix("python")
+    if not version.startswith("3.") or not version[2:].isdigit():
+        return None
+    packages = {dist.name.lower().replace("_", "-"): dist.version
+                for dist in metadata.distributions(path=[str(sites[0])]) if dist.name}
+    return venv / "bin/python", int(version.split(".")[1]), packages
 
 
 def check(key, tool):
@@ -26,13 +41,18 @@ def check(key, tool):
         print(f"  {program}: {binary or 'not found on PATH'}")
     if "python" in tool:
         low, high = tool["python"]
-        current = sys.version_info
-        usable = current.major == 3 and current.minor >= low and (high is None or current.minor < high)
+        local_python = studio_python()
+        interpreter, minor, installed_here = local_python or (sys.executable, sys.version_info.minor, {})
+        usable = minor >= low and (high is None or minor < high)
         status = "in range" if usable else "outside pinned range"
-        print(f"  Running interpreter: {sys.executable} ({status})")
+        label = "Studio interpreter" if local_python else "Running interpreter"
+        print(f"  {label}: {interpreter} ({status})")
         candidates = [shutil.which(f"python3.{minor}") for minor in range(low, high or 15)]
         print("  Other candidates on PATH:", ", ".join(p for p in candidates if p) or "none")
         for package in tool["packages"]:
+            if local_python:
+                print(f"  {package}: {installed_here.get(package, 'not found in studio environment')}")
+                continue
             try:
                 installed = metadata.version(package)
             except metadata.PackageNotFoundError:
@@ -40,7 +60,23 @@ def check(key, tool):
             print(f"  {package}: {installed}")
     for package in tool.get("modules", []):
         manifest = Path.cwd() / "node_modules" / package / "package.json"
-        print(f"  {package} package:", manifest if manifest.is_file() else "not found in project root")
+        if not manifest.is_file():
+            folder = "explainer" if key == "explainer" else "studio"
+            manifest = RUNTIME / folder / "node_modules" / package / "package.json"
+        print(f"  {package} package:", manifest if manifest.is_file() else "not found in project or studio")
+    if (RUNTIME / "bin/nick-video").is_file():
+        print("  Local launcher:", RUNTIME / "bin/nick-video")
+        files = {
+            "kokoro": ["models/kokoro-v1.0.onnx", "models/voices-v1.0.bin"],
+            "whisperx": ["models/faster-whisper-small/model.bin",
+                         "cache/torch/hub/checkpoints/wav2vec2_fairseq_base_ls960_asr_ls960.pth"],
+            "lottie": ["lottie/public/canvaskit.wasm"],
+            "explainer": ["explainer/core/cli.mjs"],
+        }
+        for name in files.get(key, []):
+            path = RUNTIME / name
+            state = "present" if path.is_file() and path.stat().st_size else "missing"
+            print(f"  {state}: {path}")
     if key in ("hyperframes", "brag", "bang-motion", "explainer", "lottie", "motion-graphics"):
         browsers = [Path("/Applications/Google Chrome.app"), Path.home() / "Applications/Google Chrome.app"]
         browser = next((p for p in browsers if p.exists()), None)

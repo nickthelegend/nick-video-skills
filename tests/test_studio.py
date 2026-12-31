@@ -52,6 +52,18 @@ class ToolTests(unittest.TestCase):
         self.assertEqual(len(run("studio.py", "list").stdout.splitlines()), 12)
         run("studio.py", "sources", "typo", ok=False)
 
+    def test_local_runtime_is_inspected_without_running_it(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(studio, "RUNTIME", Path(tmp)):
+            self.assertIsNone(studio.studio_python())
+            venv = Path(tmp) / "py"
+            exe = venv / "bin/python"
+            exe.parent.mkdir(parents=True)
+            exe.touch()
+            dist = venv / "lib/python3.12/site-packages/kokoro_onnx-0.4.7.dist-info"
+            dist.mkdir(parents=True)
+            (dist / "METADATA").write_text("Name: kokoro-onnx\nVersion: 0.4.7\n")
+            self.assertEqual(studio.studio_python(), (exe, 12, {"kokoro-onnx": "0.4.7"}))
+
     def test_cache_reuse_and_tamper_guard(self):
         tool = studio.TOOLS["vhs"]
         with tempfile.TemporaryDirectory() as tmp, patch.object(studio, "CACHE", Path(tmp)), \

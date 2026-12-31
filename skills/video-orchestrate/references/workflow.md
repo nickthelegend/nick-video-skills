@@ -15,6 +15,8 @@ python3 "$STUDIO_ROOT/scripts/studio.py" check auto-editor whisperx ffmpeg
 
 The check reads PATH, local package metadata and cache state. Confirm the relevant versions, browser, fonts, codecs, model files, disk space and environment separately. Treat an executable path as a lead. Avoid commands that implicitly install packages or fetch models during this phase. For a custom installation, resolve the real skill directory and use its repository root.
 
+If the check reports a local studio installation, use its installed tools after approval. With the `nick-video` launcher, `nick-video root` gives the runtime directory. Use `nick-video python` for its Python environment, `nick-video narrate script.txt voice.wav` for local Kokoro, and `nick-video whisperx voice.wav --language en --output_format json` for the cached speech model and English aligner. The player and explainer workspaces live under `lottie/` and `explainer/` there. Keep project files separate from the runtime. Never assume these local tools exist in a fresh clone.
+
 ## 2. Show the plan and wait
 
 Explain why the selected tool fits. List what is already present, what needs installing or downloading, expected size or cost if known, and what would leave the computer. Include exact proposed setup commands when setup is needed. Identify uncertain requirements. Name the output path, formats and the checks you will run. Keep the proposal short.
