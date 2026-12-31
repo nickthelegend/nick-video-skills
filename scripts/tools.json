@@ -1,0 +1,241 @@
+{
+  "hyperframes": {
+    "repo": "heygen-com/hyperframes",
+    "revision": "b091a57706427a78f4cd726f586db7e374536c82",
+    "use": "HTML timelines to MP4",
+    "check": [
+      "node",
+      "npm",
+      "ffmpeg",
+      "ffprobe",
+      "hyperframes"
+    ],
+    "requirements": "Node 22.19+, HyperFrames CLI and a compatible Chrome or Chromium for local rendering. Check the browser cache.",
+    "entry": "skills/hyperframes/SKILL.md",
+    "include": [
+      "skills/hyperframes-cli",
+      "skills/hyperframes"
+    ],
+    "modules": [
+      "hyperframes"
+    ]
+  },
+  "motion-graphics": {
+    "repo": "charlie947/motion-graphics-skills",
+    "revision": "d99fc1b353532f2384d93a1441337d4d41384a3b",
+    "use": "Launch, chart, loop, reel and title guides",
+    "check": [
+      "node",
+      "ffmpeg",
+      "ffprobe"
+    ],
+    "requirements": "Read the selected guide. HTML preview needs a browser. MP4 needs HyperFrames or a browser capture runner with FFmpeg. GIF measurements also need Python 3.",
+    "entry": "skills/animated-chart/SKILL.md",
+    "include": [
+      "skills"
+    ]
+  },
+  "bang-motion": {
+    "repo": "bangtutorial/bang-motion",
+    "revision": "2383b228dca8497b6d046f7c215ceeb969b79c8a",
+    "use": "Kinetic type, promo and intro",
+    "check": [
+      "node",
+      "npm",
+      "ffmpeg",
+      "ffprobe"
+    ],
+    "requirements": "Browser for HTML preview. For MP4 check Node, Puppeteer, its browser and FFmpeg. Verify project dependencies first.",
+    "entry": "SKILL.md",
+    "include": [
+      "references",
+      "scripts/export-frames.mjs",
+      "scripts/snap.mjs",
+      "SKILL.md"
+    ],
+    "modules": [
+      "puppeteer"
+    ]
+  },
+  "brag": {
+    "repo": "latent-spaces/brag",
+    "revision": "51a7c5adb8d8dbd766882b12aa35dd167dfa358f",
+    "use": "App launch film from a working product",
+    "check": [
+      "node",
+      "npm",
+      "hyperframes",
+      "ffmpeg",
+      "ffprobe"
+    ],
+    "requirements": "Also check hyperframes. Use the real app, test data, brand files and access to the relevant screens. No bundled audio.",
+    "entry": "skills/brag/SKILL.md",
+    "include": [
+      "skills/brag/references",
+      "skills/brag/slim.md",
+      "skills/brag/SKILL.md"
+    ],
+    "modules": [
+      "hyperframes"
+    ]
+  },
+  "manim": {
+    "repo": "ManimCommunity/manim",
+    "revision": "10bfcc6300b49c516b4767150eee10fd255b65c9",
+    "use": "Mathematical animation with Manim Community",
+    "check": [
+      "python3",
+      "manim",
+      "ffmpeg",
+      "ffprobe"
+    ],
+    "requirements": "Python >=3.11 at this pin. Check the project's Manim Community environment and native dependencies. TeX and dvisvgm are conditional on using Tex or MathTex.",
+    "entry": "docs/source/tutorials/quickstart.rst",
+    "include": [
+      "LICENSE.community",
+      "pyproject.toml",
+      "docs/source/tutorials"
+    ],
+    "python": [
+      11,
+      null
+    ],
+    "packages": [
+      "manim"
+    ]
+  },
+  "explainer": {
+    "repo": "doorlessai/explainer-video",
+    "revision": "204b6bec0b8b6e8050a1fccdfd36e2de9a115537",
+    "use": "Scripted explainer with a style library",
+    "check": [
+      "node",
+      "npm",
+      "ffmpeg",
+      "ffprobe",
+      "python3"
+    ],
+    "requirements": "Verify engine packages, Chromium and WebGL. Inspect package.json and the chosen recipe. Voice services are separate and optional.",
+    "entry": "skills/explainer-video/SKILL.md",
+    "include": [
+      "styles",
+      "core",
+      "package.json",
+      "package-lock.json",
+      "skills/explainer-video"
+    ],
+    "modules": [
+      "playwright-core"
+    ]
+  },
+  "lottie": {
+    "repo": "diffusionstudio/lottie",
+    "revision": "3c72912fad543897f90045ed4d355813837927fc",
+    "use": "Vector animation for a website or app",
+    "check": [
+      "node",
+      "npm"
+    ],
+    "requirements": "Check the target player and supported features. Node and a local browser are useful for the preview workspace. JSON alone needs no encoder.",
+    "entry": "skills/text-to-lottie/SKILL.md",
+    "include": [
+      "skills/text-to-lottie"
+    ]
+  },
+  "whisperx": {
+    "repo": "m-bain/whisperX",
+    "revision": "46a4714dd56f39ff83c037dd63680abfcd287178",
+    "use": "Transcription and word alignment",
+    "check": [
+      "python3",
+      "whisperx",
+      "ffmpeg",
+      "ffprobe"
+    ],
+    "requirements": "Python >=3.10 and <3.14 at this pin. Check device, memory, ASR and language alignment model downloads. Speaker labeling has separate access and model requirements.",
+    "entry": "whisperx/transcribe.py",
+    "include": [
+      "whisperx/alignment.py",
+      "whisperx/schema.py",
+      "pyproject.toml",
+      "EXAMPLES.md",
+      "whisperx/transcribe.py"
+    ],
+    "python": [
+      10,
+      14
+    ],
+    "packages": [
+      "whisperx"
+    ]
+  },
+  "kokoro": {
+    "repo": "thewh1teagle/kokoro-onnx",
+    "revision": "7b80126c31069cb145a7abf3935f37dd9362a3c6",
+    "use": "Local text to speech",
+    "check": [
+      "python3",
+      "ffprobe"
+    ],
+    "requirements": "Python >=3.10 and <3.15 at this pin. Check kokoro-onnx, soundfile, matching ONNX model and voice bank, and phonemizer support. CPU works.",
+    "entry": "examples/save.py",
+    "include": [
+      "pyproject.toml",
+      "examples"
+    ],
+    "python": [
+      10,
+      15
+    ],
+    "packages": [
+      "kokoro-onnx",
+      "soundfile"
+    ]
+  },
+  "ffmpeg": {
+    "repo": "kajisho5/ffmpeg-skill",
+    "revision": "feeee9ae766151b5581763a0d37be8625de762d4",
+    "use": "Precise cuts, crops, captions and transcodes",
+    "check": [
+      "ffmpeg",
+      "ffprobe",
+      "ffmpeg-skill"
+    ],
+    "requirements": "Raw FFmpeg and ffprobe can perform local edits. Check the wrapper separately if used, and check codecs, fonts and subtitle filters.",
+    "entry": "skills/ffmpeg-skill/SKILL.md",
+    "include": [
+      "skills/ffmpeg-skill/SKILL.md"
+    ]
+  },
+  "auto-editor": {
+    "repo": "WyattBlue/auto-editor",
+    "revision": "65d264d8a56bd441fee923e6a538dbc55f28eb9d",
+    "use": "Silence removal and editable cut lists",
+    "check": [
+      "auto-editor",
+      "ffprobe",
+      "ffmpeg"
+    ],
+    "requirements": "Check the Auto-Editor executable and version, source audio stream, and target editor format. FFmpeg tools support media checks.",
+    "entry": "skills/auto-editor/SKILL.md",
+    "include": [
+      "skills"
+    ]
+  },
+  "vhs": {
+    "repo": "charmbracelet/vhs",
+    "revision": "7952ba1889d6a4349a1e70f4d5c2d00d731dad7a",
+    "use": "Scripted terminal demo",
+    "check": [
+      "vhs",
+      "ffmpeg",
+      "ffprobe"
+    ],
+    "requirements": "Check VHS, its requirements for the installed version, the chosen shell, demo CLI, safe fixture and fonts. Tapes run real commands.",
+    "entry": "examples/demo.tape",
+    "include": [
+      "THEMES.md",
+      "examples/demo.tape"
+    ]
+  }
+}

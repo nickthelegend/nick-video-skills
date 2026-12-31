@@ -1,0 +1,7 @@
+.video-sources/
+__pycache__/
+.DS_Store
+.venv/
+node_modules/
+renders/
+*.pyc
